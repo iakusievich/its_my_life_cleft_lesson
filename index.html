@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It's My Life: Cleft Sentences (B2 Adult Lesson)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            stage: {
+              950: '#09090b',
+              900: '#121216',
+              850: '#1a1a20',
+              800: '#24242c',
+            },
+            crimson: {
+              400: '#fb7185',
+              500: '#e11d48',
+              600: '#be123c',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(225, 29, 72, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 92%, rgba(245, 158, 11, 0.10), transparent 36%);
+      min-height: 100vh;
+    }
+
+    .stage-card {
+      background: linear-gradient(155deg, rgba(26, 26, 32, 0.94), rgba(16, 16, 20, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    .crimson-glow {
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .text-glow {
+      text-shadow: 0 0 18px rgba(225, 29, 72, 0.6);
+    }
+
+    .metallic-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(225, 29, 72, 0.75), rgba(251, 191, 36, 0.55), transparent);
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease forwards;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .poster-bg {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(225, 29, 72, 0.28), transparent 58%),
+        linear-gradient(160deg, #16161c 0%, #09090b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 0 36px rgba(225, 29, 72, 0.22);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+
+    @media print {
+      header, aside, #bottom-nav, #teacher-notes-box, #poster-form-col { display: none !important; }
+      body { background: #09090b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-500 selection:text-white flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-stage-950/92 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-crimson-500 to-crimson-600 flex items-center justify-center crimson-glow shrink-0">
+          <i class="fa-solid fa-guitar text-white text-sm"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="font-display uppercase tracking-wider text-base sm:text-lg text-white leading-none truncate">
+            It's My Life <span class="text-crimson-500">//</span> Cleft Sentences
+          </h1>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-400 border border-crimson-500/35">B2 Adult</span>
+            <span class="text-[11px] text-zinc-400 uppercase tracking-wide hidden sm:inline">Bon Jovi Rock Edition</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="header-stage-counter" class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stage-800 text-zinc-300 border border-white/10">
+          Stage 1 / 9
+        </span>
+        <button id="teacher-notes-btn" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold-500/40 bg-gold-500/10 text-gold-400 hover:bg-gold-500/20 transition-all" title="Toggle Teacher Notes (T)">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span class="hidden sm:inline">Teacher Notes (T)</span>
+          <span id="tn-indicator" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+        </button>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-stage-850">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-gold-400 transition-all duration-300" style="width: 11.11%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="lg:col-span-3">
+      <div class="stage-card rounded-2xl p-3 lg:p-4 lg:sticky lg:top-24">
+        <div class="hidden lg:flex items-center justify-between mb-3 px-2">
+          <span class="text-xs font-display uppercase tracking-widest text-zinc-400">Setlist (9 Stages)</span>
+          <span class="text-[10px] text-zinc-500 uppercase">← / → Keys</span>
+        </div>
+        <nav id="stage-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+          <!-- Built via JS -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="lg:col-span-9 flex flex-col gap-5 min-w-0">
+
+      <!-- TEACHER NOTES DRAWER -->
+      <div id="teacher-notes-box" class="hidden rounded-2xl p-4 sm:p-5 bg-gold-500/10 border border-gold-500/35 text-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div>
+              <h3 class="font-display uppercase tracking-wider text-gold-400 text-sm mb-1">Teacher Methodologist Note</h3>
+              <p id="teacher-note-text" class="text-zinc-200 leading-relaxed"></p>
+            </div>
+          </div>
+          <button id="teacher-notes-close" type="button" class="text-zinc-400 hover:text-white p-1" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STAGE 1: WARM-UP ==================== -->
+      <section id="stage-1" class="stage-panel active stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-fire"></i> Stage 1 • Warm-Up
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Turn Up the <span class="text-crimson-500 text-glow">Volume</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Click any prompt card to reveal a follow-up question and spark a high-energy conversation.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="warmup-card p-5 rounded-xl bg-stage-900 border border-white/10 hover:border-crimson-500/50 cursor-pointer transition-all" data-target="wu-1">
+            <div class="w-10 h-10 rounded-lg bg-crimson-500/15 text-crimson-500 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="font-display uppercase tracking-wide text-lg text-white mb-2">1. Music Anthems</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">What song instantly makes you feel unstoppable before a big meeting or challenge?</p>
+            <p id="wu-1" class="hidden mt-3 pt-3 border-t border-white/10 text-xs text-gold-400 italic">
+              Follow-up: Is it the lyrics, the beat, or a memory that gives it that power?
+            </p>
+            <span class="block mt-3 text-[10px] uppercase tracking-widest text-zinc-500">Click to reveal follow-up</span>
+          </div>
+
+          <div class="warmup-card p-5 rounded-xl bg-stage-900 border border-white/10 hover:border-gold-500/50 cursor-pointer transition-all" data-target="wu-2">
+            <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <h3 class="font-display uppercase tracking-wide text-lg text-white mb-2">2. Living in the Moment</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">Are you more of a careful long-term planner or a "now or never" risk-taker?</p>
+            <p id="wu-2" class="hidden mt-3 pt-3 border-t border-white/10 text-xs text-gold-400 italic">
+              Follow-up: What's the boldest spontaneous decision you've made in the last 2 years?
+            </p>
+            <span class="block mt-3 text-[10px] uppercase tracking-widest text-zinc-500">Click to reveal follow-up</span>
+          </div>
+
+          <div class="warmup-card p-5 rounded-xl bg-stage-900 border border-white/10 hover:border-crimson-500/50 cursor-pointer transition-all" data-target="wu-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-500/20 text-zinc-200 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <h3 class="font-display uppercase tracking-wide text-lg text-white mb-2">3. Personal Motto</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">If your life philosophy were printed on a rock-concert T-shirt, what would it say?</p>
+            <p id="wu-3" class="hidden mt-3 pt-3 border-t border-white/10 text-xs text-gold-400 italic">
+              Follow-up: Who taught you that rule — or did you learn it the hard way?
+            </p>
+            <span class="block mt-3 text-[10px] uppercase tracking-widest text-zinc-500">Click to reveal follow-up</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 2: LEAD-IN ==================== -->
+      <section id="stage-2" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Stage 2 • Lead-In to the Topic
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Flat vs. <span class="text-crimson-500 text-glow">Stadium-Ready</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Compare a normal sentence with its emphatic cleft version. Click <strong>"Click to Add Emphasis"</strong> to spotlight the difference.</p>
+
+        <div class="space-y-4">
+          <div class="p-5 rounded-xl bg-stage-900 border border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Flat Version</span>
+                <p class="text-base sm:text-lg text-zinc-300 mt-1">I want to live my own life right now.</p>
+              </div>
+              <button type="button" class="emphasis-toggle-btn px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-colors shrink-0" data-target="lead-1">
+                Click to Add Emphasis
+              </button>
+            </div>
+            <div id="lead-1" class="hidden mt-4 p-4 rounded-lg bg-crimson-500/10 border border-crimson-500/35">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Emphatic (Cleft) Version</span>
+              <p class="font-display text-xl sm:text-2xl text-white mt-1">
+                "<span class="text-gold-400">What I want</span> is to live my own life <span class="text-crimson-400">right now</span>!"
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-stage-900 border border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Flat Version</span>
+                <p class="text-base sm:text-lg text-zinc-300 mt-1">My freedom keeps me going.</p>
+              </div>
+              <button type="button" class="emphasis-toggle-btn px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-colors shrink-0" data-target="lead-2">
+                Click to Add Emphasis
+              </button>
+            </div>
+            <div id="lead-2" class="hidden mt-4 p-4 rounded-lg bg-crimson-500/10 border border-crimson-500/35">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Emphatic (Cleft) Version</span>
+              <p class="font-display text-xl sm:text-2xl text-white mt-1">
+                "<span class="text-crimson-400">It's my freedom</span> that keeps me going!"
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-stage-900 border border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Flat Version</span>
+                <p class="text-base sm:text-lg text-zinc-300 mt-1">I only need one honest chance.</p>
+              </div>
+              <button type="button" class="emphasis-toggle-btn px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-colors shrink-0" data-target="lead-3">
+                Click to Add Emphasis
+              </button>
+            </div>
+            <div id="lead-3" class="hidden mt-4 p-4 rounded-lg bg-crimson-500/10 border border-crimson-500/35">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Emphatic (Cleft) Version</span>
+              <p class="font-display text-xl sm:text-2xl text-white mt-1">
+                "<span class="text-gold-400">All I need</span> is <span class="text-crimson-400">one honest chance</span>!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 3: SONG DISCUSSION ==================== -->
+      <section id="stage-3" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-compact-disc"></i> Stage 3 • Song Discussion
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Bon Jovi — <span class="text-crimson-500 text-glow">"It's My Life"</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Explore the themes, attitude, and cultural nods inside this iconic 2000 anthem.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-xl bg-stage-900 border border-crimson-500/30">
+            <span class="text-[10px] uppercase tracking-widest text-crimson-400 font-bold">Key Theme Quote #1</span>
+            <p class="font-display text-2xl text-white uppercase mt-2">"It's now or never — I ain't gonna live forever."</p>
+            <p class="text-sm text-zinc-300 mt-3">Why does urgency make people braver? Do deadlines help or stress you out?</p>
+          </div>
+          <div class="p-5 rounded-xl bg-stage-900 border border-gold-500/30">
+            <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Key Theme Quote #2</span>
+            <p class="font-display text-2xl text-white uppercase mt-2">"Like Frankie said, I did it my way."</p>
+            <p class="text-sm text-zinc-300 mt-3">What does "doing it your way" look like in adult work and relationships without hurting others?</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-stage-850 border border-white/10">
+          <h3 class="font-display uppercase tracking-wide text-base text-gold-400 mb-3">Quick Mood &amp; Vibe Check</h3>
+          <p class="text-sm text-zinc-300 mb-3">Which 3 words best capture this song's energy for you?</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Defiant</button>
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Nostalgic</button>
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Empowering</button>
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Rebellious</button>
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Urgent</button>
+            <button type="button" class="vibe-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stage-800 border border-white/15 text-zinc-200 hover:border-crimson-500 transition-all">Unapologetic</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 4: PRESENT GRAMMAR ==================== -->
+      <section id="stage-4" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i> Stage 4 • Present Grammar
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          The <span class="text-crimson-500 text-glow">Emphasis Switcher</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Cleft sentences split one sentence into two clauses to put a spotlight on one key piece of information.</p>
+
+        <!-- Color-coded Formulas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-stage-900 border border-crimson-500/40">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-crimson-400">1. It-Cleft</span>
+            <p class="text-xs sm:text-sm font-mono text-white mt-2 bg-stage-950 p-2.5 rounded-lg border border-white/10">
+              <span class="text-crimson-400">It + be</span> + <span class="text-gold-400">[focus]</span> + <span class="text-sky-400">who/that...</span>
+            </p>
+            <p class="text-xs text-zinc-400 mt-2">Best for contrast, people, times &amp; places.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stage-900 border border-gold-500/40">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">2. Wh-Cleft (Pseudo)</span>
+            <p class="text-xs sm:text-sm font-mono text-white mt-2 bg-stage-950 p-2.5 rounded-lg border border-white/10">
+              <span class="text-gold-400">What + clause</span> + <span class="text-crimson-400">be</span> + <span class="text-emerald-400">[focus]</span>
+            </p>
+            <p class="text-xs text-zinc-400 mt-2">Builds suspense before the big reveal.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stage-900 border border-emerald-500/40">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">3. All- / The thing that</span>
+            <p class="text-xs sm:text-sm font-mono text-white mt-2 bg-stage-950 p-2.5 rounded-lg border border-white/10">
+              <span class="text-emerald-400">All / The thing that</span> + clause + <span class="text-crimson-400">be</span> + [focus]
+            </p>
+            <p class="text-xs text-zinc-400 mt-2">Never say <em>"All what..."</em> — just <em>"All I..."</em>!</p>
+          </div>
+        </div>
+
+        <!-- Interactive Switcher -->
+        <div class="p-5 sm:p-6 rounded-xl bg-stage-900 border border-white/15">
+          <div class="text-xs uppercase tracking-widest text-zinc-400 mb-1">Base Sentence</div>
+          <p class="text-lg sm:text-xl text-white font-medium mb-4">
+            "I want to own <span class="text-gold-400">my life</span> <span class="text-crimson-400">right now</span>."
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button type="button" class="emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-crimson-600 text-white transition-all" data-mode="it">It-Cleft (Time Focus)</button>
+            <button type="button" class="emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stage-800 text-zinc-200 border border-white/10 hover:border-gold-400 transition-all" data-mode="it_obj">It-Cleft (Thing Focus)</button>
+            <button type="button" class="emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stage-800 text-zinc-200 border border-white/10 hover:border-gold-400 transition-all" data-mode="wh">Wh-Cleft</button>
+            <button type="button" class="emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stage-800 text-zinc-200 border border-white/10 hover:border-gold-400 transition-all" data-mode="all">All-Cleft / The thing that</button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stage-950 border border-gold-500/30">
+            <span id="emp-label" class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">It-Cleft • Spotlight on TIME</span>
+            <p id="emp-output" class="font-display text-xl sm:text-2xl text-white mt-2">
+              "It's <span class="text-crimson-400 underline decoration-crimson-500/60 underline-offset-4">right now</span> that I want to own my life — not tomorrow!"
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 5: PRACTICE GRAMMAR WITH SONG ==================== -->
+      <section id="stage-5" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-pen-nib"></i> Stage 5 • Practice Grammar with Song
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Remix the <span class="text-crimson-500 text-glow">Anthem</span>
+        </h2>
+        <p class="text-zinc-400 mb-8">All three exercises below are open and ready to complete — moving from Controlled accuracy to Semi-Controlled creation.</p>
+
+        <!-- 5A. CONTROLLED: SOUNDCHECK FIX -->
+        <div class="mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-400 border border-crimson-500/30">5A • Controlled</span>
+              <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-wrench text-gold-400"></i> Soundcheck Fix (Error Correction)
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Click the correct fix for the underlined error to get instant feedback &amp; explanation.</p>
+            </div>
+            <button id="toggle-all-err" type="button" class="px-3 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-500/40 text-xs font-semibold text-gold-400 transition-colors">
+              Show / Hide All Explanations
+            </button>
+          </div>
+          <div id="soundcheck-list" class="space-y-3"></div>
+        </div>
+
+        <div class="metallic-line mb-10"></div>
+
+        <!-- 5B. CONTROLLED: LYRIC RE-MIX -->
+        <div class="mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-crimson-500/20 text-crimson-400 border border-crimson-500/30">5B • Controlled</span>
+              <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-compact-disc text-crimson-500"></i> Lyric Re-Mix (Sentence Transformation)
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Transform each Bon Jovi lyric to spotlight the <span class="text-gold-400 font-semibold underline">underlined phrase</span>.</p>
+            </div>
+            <button id="toggle-all-remix" type="button" class="px-3 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-gold-500/40 text-xs font-semibold text-gold-400 transition-colors">
+              Show / Hide All Models
+            </button>
+          </div>
+          <div id="remix-list" class="space-y-4"></div>
+        </div>
+
+        <div class="metallic-line mb-10"></div>
+
+        <!-- 5C. SEMI-CONTROLLED: SPLIT-SENTENCE MIXER -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/30">5C • Semi-Controlled</span>
+              <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-puzzle-piece text-gold-400"></i> Split-Sentence Mixer
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Click a cleft beginning on the left, then click its matching rock-anthem ending on the right.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="mixer-score" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-stage-800 border border-white/10 text-gold-400">Score: 0 / 5</span>
+              <button id="mixer-reset-btn" type="button" class="px-3 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/10 text-xs font-semibold text-zinc-200 transition-colors">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-2">1. Cleft Beginnings</div>
+              <div id="mixer-left" class="space-y-2.5"></div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-2">2. Rock-Anthem Endings</div>
+              <div id="mixer-right" class="space-y-2.5"></div>
+            </div>
+          </div>
+          <p id="mixer-status" class="mt-3 text-sm font-semibold text-zinc-400">Click any sentence beginning on the left to start pairing.</p>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 6: PERSONAL CONTEXT ==================== -->
+      <section id="stage-6" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-star"></i> Stage 6 • Practice Grammar in Personal Context
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Own the <span class="text-crimson-500 text-glow">Stage</span>
+        </h2>
+        <p class="text-zinc-400 mb-8">Three open, interactive sections taking you from guided personal prompts to full freer rockstar output.</p>
+
+        <!-- 6A. SEMI-CONTROLLED: BACKSTAGE PROMPT CARDS -->
+        <div class="mb-10">
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/30">6A • Semi-Controlled</span>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-ticket text-crimson-500"></i> Backstage Prompt Cards
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mb-4">Click any card to reveal a helpful B2 model idea, then finish the sentence with your own truth.</p>
+          <div id="backstage-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="metallic-line mb-10"></div>
+
+        <!-- 6B. FREER: PERSONAL ANTHEM POSTER GENERATOR -->
+        <div class="mb-10">
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">6B • Freer Practice</span>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-scroll text-gold-400"></i> Personal Anthem Poster Generator
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mb-5">Write your 4 personal cleft sentences below to generate a live tour-poster manifesto.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div id="poster-form-col" class="space-y-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-crimson-400 font-semibold mb-1">1. It-Cleft (What drives you)</label>
+                <input id="p-in-1" type="text" value="my curiosity and passion" class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border border-white/15 text-sm text-white focus:outline-none focus:border-crimson-500" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1">2. Wh-Cleft (Non-negotiable value)</label>
+                <input id="p-in-2" type="text" value="my freedom and peace of mind" class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-1">3. All-Cleft (What you need right now)</label>
+                <input id="p-in-3" type="text" value="a bold new challenge" class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">4. Negated Cleft (It wasn't until...)</label>
+                <input id="p-in-4" type="text" value="I stopped pleasing everyone" class="w-full px-3 py-2.5 rounded-lg bg-stage-950 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400" />
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="copy-poster-btn" type="button" class="px-4 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/15 text-xs font-semibold text-white transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-copy text-gold-400"></i> Copy Poster Text
+                </button>
+                <button id="print-poster-btn" type="button" class="px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-print"></i> Print Poster
+                </button>
+              </div>
+              <p id="poster-copy-toast" class="hidden text-xs text-emerald-400 font-medium">
+                <i class="fa-solid fa-check mr-1"></i> Poster text copied!
+              </p>
+            </div>
+
+            <!-- Live Poster Preview -->
+            <div class="poster-bg rounded-2xl p-6 text-center">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-gold-400 border border-gold-400/40 px-3 py-1 rounded-full mb-4">Live Tour Manifesto</span>
+              <div class="metallic-line mb-5"></div>
+              <p class="font-display uppercase text-xl text-white leading-snug mb-4">
+                "It's <span id="p-out-1" class="text-crimson-400">my curiosity and passion</span> that keeps me going."
+              </p>
+              <p class="font-display uppercase text-xl text-white leading-snug mb-4">
+                "What I refuse to compromise on is <span id="p-out-2" class="text-gold-400">my freedom and peace of mind</span>."
+              </p>
+              <p class="font-display uppercase text-xl text-white leading-snug mb-4">
+                "All I really need right now is <span id="p-out-3" class="text-emerald-400">a bold new challenge</span>."
+              </p>
+              <p class="font-display uppercase text-lg text-zinc-200 leading-snug mb-5">
+                "It wasn't until <span id="p-out-4" class="text-sky-400">I stopped pleasing everyone</span> that I found my voice."
+              </p>
+              <div class="metallic-line mb-3"></div>
+              <p class="text-[11px] uppercase tracking-widest text-zinc-400">It's My Life • B2 Cleft Sentences</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="metallic-line mb-10"></div>
+
+        <!-- 6C. FREER: PRESS CONFERENCE ROLEPLAY -->
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">6C • Freer Practice</span>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-white mt-1 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-microphone-lines text-crimson-500"></i> Press Conference Roleplay
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mb-4">You're in the hot seat. Answer the press using at least 2 cleft sentences before the 1:30 timer hits zero!</p>
+
+          <!-- Timer Bar -->
+          <div class="p-4 rounded-xl bg-stage-900 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-crimson-500/20 text-crimson-500 flex items-center justify-center">
+                <i class="fa-solid fa-stopwatch text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold block">Speaking Timer</span>
+                <span id="press-timer-display" class="font-display text-2xl text-gold-400 tracking-wider">01:30</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="timer-start-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-colors">
+                <i class="fa-solid fa-play mr-1"></i> Start
+              </button>
+              <button id="timer-pause-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/10 text-xs font-semibold text-white transition-colors">
+                <i class="fa-solid fa-pause mr-1"></i> Pause
+              </button>
+              <button id="timer-reset-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/10 text-xs font-semibold text-zinc-300 transition-colors">
+                Reset 1:30
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-xl bg-stage-900 border border-crimson-500/35">
+              <span class="text-[10px] uppercase tracking-widest text-crimson-400 font-bold">Card 1 • Career Pivot</span>
+              <h4 class="font-display uppercase text-lg text-white mt-1 mb-2">Defend the Leap</h4>
+              <p class="text-sm text-zinc-300 leading-relaxed mb-3">A journalist asks why you left a safe, high-paying job for a risky dream.</p>
+              <p class="text-xs text-gold-400 italic">Starter: "It wasn't the money that..., it was..."</p>
+            </div>
+            <div class="p-5 rounded-xl bg-stage-900 border border-gold-500/35">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Card 2 • Bold Boundary</span>
+              <h4 class="font-display uppercase text-lg text-white mt-1 mb-2">No More Overtime</h4>
+              <p class="text-sm text-zinc-300 leading-relaxed mb-3">Your boss thinks your new work-life rule is unrealistic. Stand your ground gracefully.</p>
+              <p class="text-xs text-gold-400 italic">Starter: "What people don't realize is..."</p>
+            </div>
+            <div class="p-5 rounded-xl bg-stage-900 border border-white/20">
+              <span class="text-[10px] uppercase tracking-widest text-zinc-300 font-bold">Card 3 • Rumor Control</span>
+              <h4 class="font-display uppercase text-lg text-white mt-1 mb-2">Set the Record Straight</h4>
+              <p class="text-sm text-zinc-300 leading-relaxed mb-3">A rumor claims you succeeded only because of lucky connections. Respond with confidence.</p>
+              <p class="text-xs text-gold-400 italic">Starter: "All I've ever done is..."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 7: SPEAKING ==================== -->
+      <section id="stage-7" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-headphones"></i> Stage 7 • Speaking
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          The Soundtrack of <span class="text-crimson-500 text-glow">Your Life</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Discuss these deep B2 questions aloud while ticking off the Cleft Challenge Checklist.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="md:col-span-2 space-y-3">
+            <div class="p-4 rounded-xl bg-stage-900 border border-white/10">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-crimson-400">Prompt 1 • Turning Point</span>
+              <p class="text-white text-sm sm:text-base mt-1">Think of a moment that completely changed your perspective. When was it, and what actually triggered the change?</p>
+            </div>
+            <div class="p-4 rounded-xl bg-stage-900 border border-white/10">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-crimson-400">Prompt 2 • Security vs. Passion</span>
+              <p class="text-white text-sm sm:text-base mt-1">Which matters more in your 30s/40s: stability or freedom? Defend your opinion passionately.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-stage-900 border border-white/10">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-crimson-400">Prompt 3 • Advice to Younger Self</span>
+              <p class="text-white text-sm sm:text-base mt-1">What is the ONE lesson you wish someone had shouted at you from a concert stage 10 years ago?</p>
+            </div>
+            <div class="p-4 rounded-xl bg-stage-900 border border-white/10">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-crimson-400">Prompt 4 • Unpopular Opinion</span>
+              <p class="text-white text-sm sm:text-base mt-1">Share one opinion about modern work, dating, or travel that most people disagree with.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-stage-850 border border-gold-500/35 h-fit">
+            <h3 class="font-display uppercase tracking-wide text-gold-400 text-base mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-list-check"></i> Cleft Challenge Checklist
+            </h3>
+            <p class="text-xs text-zinc-400 mb-4">Tick off each structure as you use it naturally during speaking:</p>
+            <div class="space-y-3 text-sm text-zinc-200">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="accent-crimson-500 mt-1 w-4 h-4 rounded" />
+                <span><strong>It-cleft</strong> (<em>It's ... who/that...</em>)</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="accent-crimson-500 mt-1 w-4 h-4 rounded" />
+                <span><strong>Wh-cleft</strong> (<em>What I ... is...</em>)</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="accent-crimson-500 mt-1 w-4 h-4 rounded" />
+                <span><strong>All-cleft</strong> (<em>All I ... is...</em>)</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="accent-crimson-500 mt-1 w-4 h-4 rounded" />
+                <span><strong>Negated cleft</strong> (<em>It wasn't until...</em>)</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="accent-crimson-500 mt-1 w-4 h-4 rounded" />
+                <span>Strong <strong>vocal stress</strong> on focus word!</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 8: WRAP-UP QUIZ ==================== -->
+      <section id="stage-8" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-trophy"></i> Stage 8 • Wrap-Up
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-1">
+              Quick <span class="text-crimson-500 text-glow">Soundcheck Quiz</span>
+            </h2>
+            <p class="text-zinc-400 text-sm">5 rapid-fire questions to lock in today's grammar.</p>
+          </div>
+          <span id="quiz-score-badge" class="text-sm font-bold px-3.5 py-1.5 rounded-full bg-stage-800 border border-gold-500/40 text-gold-400">
+            Score: 0 / 5
+          </span>
+        </div>
+
+        <div id="wrapup-quiz-list" class="space-y-4 mb-6"></div>
+
+        <!-- Self-assessment confidence meter -->
+        <div class="p-4 rounded-xl bg-stage-850 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-white">Confidence Meter: How ready are you to use Cleft Sentences live?</p>
+            <p class="text-xs text-zinc-400">1 = Need a rehearsal • 5 = Ready for the stadium!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <input id="confidence-slider" type="range" min="1" max="5" value="4" class="accent-gold-400 w-32 cursor-pointer" />
+            <span id="confidence-value" class="font-display text-xl text-gold-400 w-10 text-right">4/5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 9: HOMEWORK ==================== -->
+      <section id="stage-9" class="stage-panel stage-card rounded-2xl p-5 sm:p-8">
+        <div class="text-crimson-400 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-house-laptop"></i> Stage 9 • Homework
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mb-2">
+          Encore <span class="text-crimson-500 text-glow">Challenge</span>
+        </h2>
+        <p class="text-zinc-400 mb-6">Choose one creative task before our next session.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-xl bg-stage-900 border border-crimson-500/40">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-crimson-400">Option A • Writing</span>
+            <h3 class="font-display text-xl text-white uppercase mt-1 mb-2">"My 100-Word Manifesto"</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">Write a bold 100-word manifesto about your goals, values, or career inspired by "It's My Life".</p>
+          </div>
+          <div class="p-5 rounded-xl bg-stage-900 border border-gold-500/40">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Option B • Audio</span>
+            <h3 class="font-display text-xl text-white uppercase mt-1 mb-2">60-Second Voice Note</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">Record a 1-minute voice note recommending another empowering song and explaining why it hits hard for you.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-stage-900 border border-white/15">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-display uppercase text-sm tracking-wider text-gold-400">Copyable Homework Summary</h4>
+            <button id="copy-hw-btn" type="button" class="px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-semibold text-white transition-colors">
+              <i class="fa-solid fa-copy mr-1"></i> Copy Summary
+            </button>
+          </div>
+          <pre id="hw-summary-text" class="text-xs sm:text-sm text-zinc-200 whitespace-pre-wrap font-sans bg-stage-950 p-4 rounded-lg border border-white/10 leading-relaxed">Homework — "It's My Life" (B2 Cleft Sentences)
+Choose Option A (100-word manifesto) OR Option B (60-second voice note recommending a power anthem).
+Checklist:
+• Use at least 4 cleft sentences (mix of It-cleft, Wh-cleft, All-cleft, and/or Negated cleft).
+• Highlight or stress the focused word in each sentence.
+• Remember: Never write "All what..." — always "All I..."!</pre>
+          <p id="hw-copy-toast" class="hidden mt-2 text-xs text-emerald-400 font-medium">
+            <i class="fa-solid fa-check mr-1"></i> Homework summary copied!
+          </p>
+        </div>
+      </section>
+
+      <!-- BOTTOM NAVIGATION BAR -->
+      <div id="bottom-nav" class="flex items-center justify-between gap-4 pt-2">
+        <button id="btn-prev" type="button" class="px-5 py-2.5 rounded-xl bg-stage-850 hover:bg-stage-800 border border-white/10 text-sm font-semibold text-white transition-all flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-arrow-left"></i> Previous Stage
+        </button>
+        <span id="bottom-stage-indicator" class="text-xs sm:text-sm font-display uppercase tracking-widest text-zinc-400">
+          1 / 9
+        </span>
+        <button id="btn-next" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-crimson-400 text-sm font-semibold text-white shadow-lg crimson-glow transition-all flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          Next Stage <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MAIN APP SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ---------- 1. STAGES METADATA & NAVIGATION ----------
+      const stages = [
+        { id: 1, title: "Warm-Up", icon: "fa-fire", note: "Keep it light and energetic (3–5 min). Click the cards to reveal follow-up questions and build confidence." },
+        { id: 2, title: "Lead-In", icon: "fa-wand-magic-sparkles", note: "Read both versions aloud with exaggerated vocal stress. Ask which one belongs in a stadium!" },
+        { id: 3, title: "Song Discussion", icon: "fa-compact-disc", note: "Optionally play a 20–30 second clip of Bon Jovi's 'It's My Life'. Discuss urgency and Frankie's 'My Way'." },
+        { id: 4, title: "Present Grammar", icon: "fa-sliders", note: "Use the Emphasis Switcher live! Flag the classic B2 error: never 'All what I need', always 'All I need'." },
+        { id: 5, title: "Practice (Song)", icon: "fa-pen-nib", note: "All 3 exercises (5A Soundcheck Fix, 5B Lyric Re-Mix, 5C Split-Sentence Mixer) are visible on this page. Move top to bottom!" },
+        { id: 6, title: "Personal Context", icon: "fa-star", note: "6A Backstage Prompt Cards -> 6B Live Poster Generator (print/save PDF for the student!) -> 6C Press Conference Roleplay with 1:30 timer." },
+        { id: 7, title: "Speaking", icon: "fa-headphones", note: "Act like a music journalist. Encourage the student to tick off every structure in the Cleft Challenge Checklist." },
+        { id: 8, title: "Wrap-Up", icon: "fa-trophy", note: "Run the 5-question Soundcheck Quiz aloud and finish with the Confidence Meter." },
+        { id: 9, title: "Homework", icon: "fa-house-laptop", note: "Let the student pick Option A or B and copy the summary straight into your chat." }
+      ];
+
+      let currentStage = 1;
+      let notesOpen = false;
+
+      const navEl = document.getElementById('stage-nav');
+      const headerCounter = document.getElementById('header-stage-counter');
+      const bottomIndicator = document.getElementById('bottom-stage-indicator');
+      const progressBar = document.getElementById('progress-bar');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const tnBox = document.getElementById('teacher-notes-box');
+      const tnText = document.getElementById('teacher-note-text');
+      const tnIndicator = document.getElementById('tn-indicator');
+
+      function renderSidebar() {
+        navEl.innerHTML = '';
+        stages.forEach((s) => {
+          const isActive = s.id === currentStage;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-all shrink-0 whitespace-nowrap lg:whitespace-normal border ${
+            isActive
+              ? 'bg-crimson-500/15 border-crimson-500/50 text-white shadow-sm'
+              : 'bg-transparent border-transparent text-zinc-400 hover:text-white hover:bg-stage-800/70'
+          }`;
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-md flex items-center justify-center text-[11px] shrink-0 ${
+              isActive ? 'bg-crimson-500 text-white' : 'bg-stage-800 text-zinc-400'
+            }"><i class="fa-solid ${s.icon}"></i></span>
+            <span>${s.id}. ${s.title}</span>
+          `;
+          btn.addEventListener('click', () => goToStage(s.id));
+          navEl.appendChild(btn);
+        });
+      }
+
+      function goToStage(num) {
+        if (num < 1 || num > stages.length) return;
+        currentStage = num;
+
+        document.querySelectorAll('.stage-panel').forEach((p) => p.classList.remove('active'));
+        const activePanel = document.getElementById(`stage-${num}`);
+        if (activePanel) activePanel.classList.add('active');
+
+        headerCounter.textContent = `Stage ${num} / ${stages.length}`;
+        bottomIndicator.textContent = `${num} / ${stages.length}`;
+        progressBar.style.width = `${(num / stages.length) * 100}%`;
+        btnPrev.disabled = num === 1;
+        btnNext.disabled = num === stages.length;
+
+        const meta = stages.find((s) => s.id === num);
+        if (meta) tnText.textContent = meta.note;
+
+        renderSidebar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleTeacherNotes() {
+        notesOpen = !notesOpen;
+        tnBox.classList.toggle('hidden', !notesOpen);
+        tnIndicator.classList.toggle('bg-gold-400', notesOpen);
+        tnIndicator.classList.toggle('bg-zinc-500', !notesOpen);
+      }
+
+      btnPrev.addEventListener('click', () => goToStage(currentStage - 1));
+      btnNext.addEventListener('click', () => goToStage(currentStage + 1));
+      document.getElementById('teacher-notes-btn').addEventListener('click', toggleTeacherNotes);
+      document.getElementById('teacher-notes-close').addEventListener('click', toggleTeacherNotes);
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowRight') goToStage(currentStage + 1);
+        if (e.key === 'ArrowLeft') goToStage(currentStage - 1);
+        if (e.key.toLowerCase() === 't') toggleTeacherNotes();
+      });
+
+      // ---------- 2. STAGE 1, 2, 3 INTERACTIONS ----------
+      document.querySelectorAll('.warmup-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const target = document.getElementById(card.dataset.target);
+          if (target) target.classList.toggle('hidden');
+        });
+      });
+
+      document.querySelectorAll('.emphasis-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const hidden = target.classList.toggle('hidden');
+          btn.textContent = hidden ? 'Click to Add Emphasis' : 'Hide Emphasis';
+        });
+      });
+
+      document.querySelectorAll('.vibe-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('bg-crimson-500');
+          chip.classList.toggle('text-white');
+          chip.classList.toggle('border-crimson-500');
+          chip.classList.toggle('bg-stage-800');
+          chip.classList.toggle('text-zinc-200');
+        });
+      });
+
+      // ---------- 3. STAGE 4: EMPHASIS SWITCHER ----------
+      const empData = {
+        it: {
+          label: "It-Cleft • Spotlight on TIME",
+          html: `"It's <span class="text-crimson-400 underline decoration-crimson-500/60 underline-offset-4">right now</span> that I want to own my life — not tomorrow!"`
+        },
+        it_obj: {
+          label: "It-Cleft • Spotlight on THE THING",
+          html: `"It's <span class="text-crimson-400 underline decoration-crimson-500/60 underline-offset-4">my life</span> that I want to own right now — not someone else's!"`
+        },
+        wh: {
+          label: "Wh-Cleft • Suspense before the reveal",
+          html: `"<span class="text-gold-400">What I want to own right now</span> is <span class="text-emerald-400 underline underline-offset-4">my life</span>."`
+        },
+        all: {
+          label: "All- / The thing that Cleft • Punchy focus",
+          html: `"<span class="text-emerald-400">All I want right now</span> is <span class="text-gold-400 underline underline-offset-4">to own my life</span>."`
+        }
+      };
+
+      document.querySelectorAll('.emp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.emp-btn').forEach((b) => {
+            b.className = 'emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stage-800 text-zinc-200 border border-white/10 hover:border-gold-400 transition-all';
+          });
+          btn.className = 'emp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-crimson-600 text-white transition-all';
+          const info = empData[btn.dataset.mode];
+          if (info) {
+            document.getElementById('emp-label').textContent = info.label;
+            document.getElementById('emp-output').innerHTML = info.html;
+          }
+        });
+      });
+
+      // ---------- 4. STAGE 5A: SOUNDCHECK FIX (ERROR CORRECTION) ----------
+      const soundcheckItems = [
+        {
+          text: '1. It was Frankie <u class="text-crimson-400">which</u> said he did it his way.',
+          options: ['who', 'what', 'where'],
+          correct: 0,
+          exp: 'Use <strong>who</strong> (or <em>that</em>) for people — never <em>which</em>.'
+        },
+        {
+          text: '2. All <u class="text-crimson-400">what</u> I need right now is one honest chance.',
+          options: ['I need', 'that what I need', 'what do I need'],
+          correct: 0,
+          exp: 'Never write <em>All what...</em> — just use <strong>All I need is...</strong>.'
+        },
+        {
+          text: '3. What I really want <u class="text-crimson-400">to live</u> while I\'m alive.',
+          options: ['is to live', 'are to live', 'was living'],
+          correct: 0,
+          exp: 'A Wh-cleft requires a form of <strong>be</strong> (<em>is/was</em>) to connect the clauses.'
+        },
+        {
+          text: '4. It <u class="text-crimson-400">is</u> last night that the band played our song.',
+          options: ['was', 'were', 'has been'],
+          correct: 0,
+          exp: 'Past time expression (<em>last night</em>) requires <strong>It was</strong>.'
+        },
+        {
+          text: '5. What drives Tommy and Gina forward <u class="text-crimson-400">are</u> refusing to give up.',
+          options: ['is', 'were', 'do'],
+          correct: 0,
+          exp: 'A Wh-cleft clause takes a singular verb: <strong>is</strong>.'
+        }
+      ];
+
+      const scList = document.getElementById('soundcheck-list');
+      soundcheckItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-stage-900 border border-white/10';
+        card.innerHTML = `
+          <p class="text-sm sm:text-base text-white font-medium mb-3">${item.text}</p>
+          <div class="flex flex-wrap gap-2"></div>
+          <p class="sc-exp hidden mt-2.5 text-xs text-gold-400"><i class="fa-solid fa-check mr-1"></i> Answer: <strong>${item.options[item.correct]}</strong> — ${item.exp}</p>
+        `;
+        const btnWrap = card.querySelector('div');
+        const expEl = card.querySelector('.sc-exp');
+        item.options.forEach((opt, oIdx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3 py-1.5 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/10 text-xs sm:text-sm text-zinc-200 transition-all';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            btnWrap.querySelectorAll('button').forEach((other) => {
+              other.classList.remove('border-emerald-500', 'bg-emerald-500/20', 'border-crimson-500', 'bg-crimson-500/20', 'text-white');
+            });
+            expEl.classList.remove('hidden', 'text-emerald-400', 'text-crimson-400', 'text-gold-400');
+            if (oIdx === item.correct) {
+              b.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-white');
+              expEl.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Correct! ${item.exp}`;
+              expEl.classList.add('text-emerald-400');
+            } else {
+              b.classList.add('border-crimson-500', 'bg-crimson-500/20', 'text-white');
+              expEl.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Not quite — try another fix!`;
+              expEl.classList.add('text-crimson-400');
+            }
+          });
+          btnWrap.appendChild(b);
+        });
+        scList.appendChild(card);
+      });
+
+      document.getElementById('toggle-all-err').addEventListener('click', () => {
+        const els = document.querySelectorAll('.sc-exp');
+        const anyHidden = Array.from(els).some((el) => el.classList.contains('hidden'));
+        els.forEach((el) => el.classList.toggle('hidden', !anyHidden));
+      });
+
+      // ---------- 5. STAGE 5B: LYRIC RE-MIX (TRANSFORMATIONS) ----------
+      const remixItems = [
+        { base: 'Frankie said he did it <span class="text-gold-400 underline font-semibold">his way</span>.', tag: 'It-Cleft', model: '"It was <strong>his way</strong> that Frankie said he did it."' },
+        { base: 'I want <span class="text-gold-400 underline font-semibold">to live while I\'m alive</span>.', tag: 'Wh-Cleft', model: '"What I want <strong>is to live while I\'m alive</strong>."' },
+        { base: '<span class="text-gold-400 underline font-semibold">Right now</span> is the time to take a chance.', tag: 'It-Cleft', model: '"It\'s <strong>right now</strong> that you need to take a chance."' },
+        { base: 'I only ask for <span class="text-gold-400 underline font-semibold">respect and freedom</span>.', tag: 'All-Cleft', model: '"All I ask for <strong>is respect and freedom</strong>."' },
+        { base: '<span class="text-gold-400 underline font-semibold">Tommy and Gina</span> never gave up on each other.', tag: 'It-Cleft', model: '"It was <strong>Tommy and Gina</strong> who never gave up on each other."' }
+      ];
+
+      const remixList = document.getElementById('remix-list');
+      remixItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-stage-900 border border-white/10';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p class="text-sm sm:text-base text-zinc-200">${idx + 1}. ${item.base}</p>
+            <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-crimson-500/15 text-crimson-400 font-bold border border-crimson-500/30">${item.tag}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" placeholder="Type your cleft sentence..." class="flex-1 px-3 py-2 rounded-lg bg-stage-950 border border-white/15 text-sm text-white focus:outline-none focus:border-crimson-500" />
+            <button type="button" class="reveal-remix-btn px-3.5 py-2 rounded-lg bg-stage-800 hover:bg-crimson-600 text-xs font-semibold text-white transition-colors shrink-0">Reveal Model Answer</button>
+          </div>
+          <p class="remix-model hidden mt-2 text-sm text-gold-400"><i class="fa-solid fa-check mr-1"></i> Model: <em>${item.model}</em></p>
+        `;
+        const btn = card.querySelector('.reveal-remix-btn');
+        const modelEl = card.querySelector('.remix-model');
+        btn.addEventListener('click', () => modelEl.classList.toggle('hidden'));
+        remixList.appendChild(card);
+      });
+
+      document.getElementById('toggle-all-remix').addEventListener('click', () => {
+        const els = document.querySelectorAll('.remix-model');
+        const anyHidden = Array.from(els).some((el) => el.classList.contains('hidden'));
+        els.forEach((el) => el.classList.toggle('hidden', !anyHidden));
+      });
+
+      // ---------- 6. STAGE 5C: SPLIT-SENTENCE MIXER ----------
+      const mixerPairs = [
+        { id: 0, start: 'It is my own choices...', end: 'that define who I become.' },
+        { id: 1, start: 'What I refuse to do...', end: 'is settle for a half-lived life.' },
+        { id: 2, start: 'All I want right now...', end: 'is one fearless chance.' },
+        { id: 3, start: "It wasn't until I failed once...", end: 'that I learned how to win.' },
+        { id: 4, start: 'The thing that keeps me going...', end: 'is refusing to quit.' }
+      ];
+
+      let selectedLeftId = null;
+      let matchedIds = new Set();
+
+      const mixerLeft = document.getElementById('mixer-left');
+      const mixerRight = document.getElementById('mixer-right');
+      const mixerScore = document.getElementById('mixer-score');
+      const mixerStatus = document.getElementById('mixer-status');
+
+      function renderMixer() {
+        selectedLeftId = null;
+        matchedIds.clear();
+        mixerScore.textContent = 'Score: 0 / 5';
+        mixerStatus.textContent = 'Click any sentence beginning on the left to start pairing.';
+        mixerStatus.className = 'mt-3 text-sm font-semibold text-zinc-400';
+
+        mixerLeft.innerHTML = '';
+        mixerRight.innerHTML = '';
+
+        mixerPairs.forEach((pair) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.id = pair.id;
+          btn.className = 'mixer-l w-full text-left p-3.5 rounded-xl bg-stage-900 border border-white/15 hover:border-gold-400 text-sm font-semibold text-white transition-all';
+          btn.textContent = pair.start;
+          btn.addEventListener('click', () => {
+            if (matchedIds.has(pair.id)) return;
+            selectedLeftId = pair.id;
+            document.querySelectorAll('.mixer-l').forEach((b) => {
+              if (!matchedIds.has(Number(b.dataset.id))) {
+                b.classList.remove('border-gold-400', 'bg-gold-500/15');
+                b.classList.add('border-white/15', 'bg-stage-900');
+              }
+            });
+            btn.classList.remove('border-white/15', 'bg-stage-900');
+            btn.classList.add('border-gold-400', 'bg-gold-500/15');
+            mixerStatus.textContent = `Selected: "${pair.start}" — now click the matching ending on the right!`;
+            mixerStatus.className = 'mt-3 text-sm font-semibold text-gold-400';
+          });
+          mixerLeft.appendChild(btn);
+        });
+
+        const shuffled = [...mixerPairs].sort(() => Math.random() - 0.5);
+        shuffled.forEach((pair) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.id = pair.id;
+          btn.className = 'mixer-r w-full text-left p-3.5 rounded-xl bg-stage-900 border border-white/15 hover:border-crimson-500 text-sm text-zinc-200 transition-all';
+          btn.textContent = pair.end;
+          btn.addEventListener('click', () => {
+            if (matchedIds.has(pair.id)) return;
+            if (selectedLeftId === null) {
+              mixerStatus.textContent = 'Pick a beginning on the left first!';
+              mixerStatus.className = 'mt-3 text-sm font-semibold text-crimson-400';
+              return;
+            }
+            if (selectedLeftId === pair.id) {
+              matchedIds.add(pair.id);
+              const lBtn = mixerLeft.querySelector(`[data-id="${pair.id}"]`);
+              lBtn.className = 'mixer-l w-full text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500 text-sm font-semibold text-emerald-300 opacity-85 cursor-default';
+              btn.className = 'mixer-r w-full text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500 text-sm font-semibold text-emerald-300 opacity-85 cursor-default';
+              selectedLeftId = null;
+              mixerScore.textContent = `Score: ${matchedIds.size} / 5`;
+              if (matchedIds.size === mixerPairs.length) {
+                mixerStatus.textContent = 'Perfect 5 / 5! You matched every rock-anthem cleft sentence!';
+                mixerStatus.className = 'mt-3 text-sm font-semibold text-emerald-400';
+              } else {
+                mixerStatus.textContent = 'Nice match! Pick the next beginning on the left.';
+                mixerStatus.className = 'mt-3 text-sm font-semibold text-emerald-400';
+              }
+            } else {
+              btn.classList.add('border-crimson-500', 'bg-crimson-500/20');
+              setTimeout(() => btn.classList.remove('border-crimson-500', 'bg-crimson-500/20'), 450);
+              mixerStatus.textContent = 'Not a match — check the grammar and try another ending!';
+              mixerStatus.className = 'mt-3 text-sm font-semibold text-crimson-400';
+            }
+          });
+          mixerRight.appendChild(btn);
+        });
+      }
+
+      document.getElementById('mixer-reset-btn').addEventListener('click', renderMixer);
+      renderMixer();
+
+      // ---------- 7. STAGE 6A: BACKSTAGE PROMPT CARDS ----------
+      const backstageCards = [
+        { type: 'Wh-Cleft', starter: 'What drives me crazy is...', model: '...is when people complain instead of taking action.' },
+        { type: 'It-Cleft', starter: 'It was [person] who...', model: '...who taught me never to apologize for my ambitions.' },
+        { type: 'All-Cleft', starter: 'All I need on a Sunday is...', model: '...is strong coffee, loud music, and zero notifications.' },
+        { type: 'It-Cleft', starter: "It wasn't until I moved/changed jobs that...", model: '...that I realized how resilient I actually am.' },
+        { type: 'Wh-Cleft', starter: 'What I admire most in a friend is...', model: '...is radical honesty with a sense of humor.' },
+        { type: 'All-Cleft', starter: "All I've ever wanted this year is...", model: '...is to feel proud of the risks I took.' }
+      ];
+
+      const bsGrid = document.getElementById('backstage-cards-grid');
+      backstageCards.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-stage-900 border border-white/10 hover:border-gold-400/50 cursor-pointer transition-all flex flex-col gap-2';
+        card.innerHTML = `
+          <span class="w-fit text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 font-bold">${c.type}</span>
+          <p class="text-sm font-semibold text-white">${c.starter}</p>
+          <p class="bs-model hidden text-xs text-zinc-300 italic pt-2 border-t border-white/10">Model: ${c.model}</p>
+          <span class="text-[10px] uppercase tracking-widest text-zinc-500 mt-auto">Click to flip model idea</span>
+        `;
+        const modelEl = card.querySelector('.bs-model');
+        card.addEventListener('click', () => modelEl.classList.toggle('hidden'));
+        bsGrid.appendChild(card);
+      });
+
+      // ---------- 8. STAGE 6B: POSTER GENERATOR ----------
+      const pPairs = [
+        ['p-in-1', 'p-out-1'],
+        ['p-in-2', 'p-out-2'],
+        ['p-in-3', 'p-out-3'],
+        ['p-in-4', 'p-out-4']
+      ];
+      pPairs.forEach(([inId, outId]) => {
+        const inp = document.getElementById(inId);
+        const out = document.getElementById(outId);
+        inp.addEventListener('input', () => {
+          out.textContent = inp.value || '...';
+        });
+      });
+
+      document.getElementById('copy-poster-btn').addEventListener('click', () => {
+        const txt = [
+          `"It's ${document.getElementById('p-in-1').value} that keeps me going."`,
+          `"What I refuse to compromise on is ${document.getElementById('p-in-2').value}."`,
+          `"All I really need right now is ${document.getElementById('p-in-3').value}."`,
+          `"It wasn't until ${document.getElementById('p-in-4').value} that I found my voice."`
+        ].join('\n');
+        copyToClipboard(txt, 'poster-copy-toast');
+      });
+
+      document.getElementById('print-poster-btn').addEventListener('click', () => window.print());
+
+      // ---------- 9. STAGE 6C: PRESS CONFERENCE TIMER ----------
+      let timeLeft = 90;
+      let timerId = null;
+      const timerDisplay = document.getElementById('press-timer-display');
+
+      function drawTimer() {
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+      }
+
+      document.getElementById('timer-start-btn').addEventListener('click', () => {
+        if (timerId) return;
+        timerId = setInterval(() => {
+          if (timeLeft > 0) {
+            timeLeft--;
+            drawTimer();
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }, 1000);
+      });
+
+      document.getElementById('timer-pause-btn').addEventListener('click', () => {
+        clearInterval(timerId);
+        timerId = null;
+      });
+
+      document.getElementById('timer-reset-btn').addEventListener('click', () => {
+        clearInterval(timerId);
+        timerId = null;
+        timeLeft = 90;
+        drawTimer();
+      });
+
+      // ---------- 10. STAGE 8: 5-QUESTION WRAP-UP QUIZ ----------
+      const quizData = [
+        { q: '1. Which sentence emphasizes the person?', opts: ['A) What I want is a break.', 'B) It was Jon who wrote the song.'], correct: 1 },
+        { q: '2. Choose the correct All-cleft:', opts: ['A) All I need is one chance.', 'B) All what I need is one chance.'], correct: 0 },
+        { q: '3. Choose the correct past-time It-cleft:', opts: ['A) It is last year that I moved.', 'B) It was last year that I moved.'], correct: 1 },
+        { q: '4. Complete the Wh-cleft: "What matters most ___ your health."', opts: ['A) is', 'B) are'], correct: 0 },
+        { q: '5. Why do speakers use cleft sentences?', opts: ['A) To make sentences shorter.', 'B) To spotlight/contrast one key idea.'], correct: 1 }
+      ];
+
+      const quizState = {};
+      const quizList = document.getElementById('wrapup-quiz-list');
+      const quizScoreBadge = document.getElementById('quiz-score-badge');
+
+      quizData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-stage-900 border border-white/10';
+        card.innerHTML = `
+          <p class="text-sm sm:text-base text-white font-medium mb-3">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <p class="q-fb hidden text-xs mt-2 font-semibold"></p>
+        `;
+        const wrap = card.querySelector('div');
+        const fb = card.querySelector('.q-fb');
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left px-3 py-2 rounded-lg bg-stage-800 hover:bg-stage-700 border border-white/10 text-sm text-zinc-200 transition-all';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            wrap.querySelectorAll('button').forEach((b) => {
+              b.classList.remove('border-emerald-500', 'bg-emerald-500/20', 'border-crimson-500', 'bg-crimson-500/20', 'text-white');
+            });
+            fb.classList.remove('hidden', 'text-emerald-400', 'text-crimson-400');
+            if (oIdx === item.correct) {
+              quizState[idx] = true;
+              btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-white');
+              fb.textContent = 'Spot on! You nailed it.';
+              fb.classList.add('text-emerald-400');
+            } else {
+              quizState[idx] = false;
+              btn.classList.add('border-crimson-500', 'bg-crimson-500/20', 'text-white');
+              fb.textContent = 'Not quite — try the other option!';
+              fb.classList.add('text-crimson-400');
+            }
+            const total = Object.values(quizState).filter(Boolean).length;
+            quizScoreBadge.textContent = `Score: ${total} / 5`;
+          });
+          wrap.appendChild(btn);
+        });
+        quizList.appendChild(card);
+      });
+
+      const confSlider = document.getElementById('confidence-slider');
+      const confVal = document.getElementById('confidence-value');
+      confSlider.addEventListener('input', () => {
+        confVal.textContent = `${confSlider.value}/5`;
+      });
+
+      // ---------- 11. STAGE 9: HOMEWORK COPY ----------
+      document.getElementById('copy-hw-btn').addEventListener('click', () => {
+        const text = document.getElementById('hw-summary-text').textContent;
+        copyToClipboard(text, 'hw-copy-toast');
+      });
+
+      function copyToClipboard(text, toastId) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        const toast = document.getElementById(toastId);
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+      }
+
+      // Initialize Stage 1
+      goToStage(1);
+    });
+  </script>
+</body>
+</html>
